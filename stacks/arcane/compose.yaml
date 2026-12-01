@@ -1,7 +1,7 @@
 name: arcane
 services:
   arcane:
-    image: getarcaneapp/manager:v3.1.1
+    image: getarcaneapp/manager:v3.2.0
     container_name: arcane
     volumes:
       - /fjellheimen/data/arcane:/app/data
