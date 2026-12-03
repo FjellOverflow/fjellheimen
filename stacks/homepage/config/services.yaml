@@ -83,6 +83,11 @@
         href: https://passwords.fjellhei.men
         description: Passwords
         container: vaultwarden
+    - Home Assistant:
+        icon: sh-home-assistant-light
+        href: https://home.fjellhei.men
+        description: Smart home
+        container: home-assistant
 - Utilities:
     - Files & Code:
         - Filebrowser Quantum:

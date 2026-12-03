@@ -1,0 +1,22 @@
+name: home-assistant
+services:
+  home-assistant:
+    image: ghcr.io/home-assistant/home-assistant:2026.11.1
+    container_name: home-assistant
+    volumes:
+      - /fjellheimen/data/home-assistant:/config
+    network_mode: host
+    env_file:
+      - /fjellheimen/stacks/.env
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.home-assistant.rule: Host(`home.fjellhei.men`)
+      traefik.http.routers.home-assistant.entrypoints: websecure
+      traefik.http.services.home-assistant.loadbalancer.server.port: "8123"
+    healthcheck:
+      test: curl --fail http://localhost:8123 || exit 1
+      interval: 1m
+      start_period: 20s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
