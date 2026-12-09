@@ -6,12 +6,13 @@ services:
     volumes:
       - /fjellheimen/data/actualbudget:/data
     networks:
-      - reverse-proxy
+      - isolated
     env_file:
       - /fjellheimen/stacks/.env
       - /fjellheimen/stacks/actualbudget/.env
     labels:
       traefik.enable: "true"
+      traefik.docker.network: isolated
       traefik.http.routers.actualbudget.rule: Host(`finances.fjellhei.men`)
       traefik.http.routers.actualbudget.entrypoints: websecure
       traefik.http.routers.actualbudget.middlewares: voidauth@docker
@@ -26,5 +27,5 @@ services:
       retries: 3
     restart: unless-stopped
 networks:
-  reverse-proxy:
+  isolated:
     external: true

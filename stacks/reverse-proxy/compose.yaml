@@ -15,6 +15,9 @@ services:
         aliases:
           - auth.fjellhei.men
           - forge.fjellhei.men
+      isolated:
+        aliases:
+          - auth.fjellhei.men
     extra_hosts:
       - host.docker.internal:host-gateway
     env_file:
@@ -87,4 +90,6 @@ services:
     restart: unless-stopped
 networks:
   reverse-proxy:
+    external: true
+  isolated:
     external: true

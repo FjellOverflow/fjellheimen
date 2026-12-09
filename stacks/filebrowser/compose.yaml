@@ -10,11 +10,12 @@ services:
       - /xdrive/Data/Documents:/xdrive/documents:ro
       - /xdrive/Media/Books:/xdrive/books:ro
     networks:
-      - reverse-proxy
+      - isolated
     env_file:
       - /fjellheimen/stacks/.env
     labels:
       traefik.enable: "true"
+      traefik.docker.network: isolated
       traefik.http.routers.filebrowser.rule: Host(`files.fjellhei.men`)
       traefik.http.routers.filebrowser.entrypoints: websecure
       traefik.http.routers.filebrowser.middlewares: voidauth@docker
@@ -27,5 +28,5 @@ services:
       retries: 3
     restart: unless-stopped
 networks:
-  reverse-proxy:
+  isolated:
     external: true

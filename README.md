@@ -34,6 +34,8 @@ Everything is served under `*.fjellhei.men`: with a single *wildcard DNS record*
 
 Every stack joins the `reverse-proxy` network (created by Ansible) as `external: true`.
 
+Stacks that need no internet access join the `isolated` network instead, an internal network with no route out, and set the label `traefik.docker.network: isolated`.
+
 A few services use host networking and are also reachable directly on their own ports (opened in firewalld), bypassing Traefik and SSO.
 
 Host-level routes can be declared with YAML files in `stacks/reverse-proxy/dynamic/`, reaching the host via `host.docker.internal`.

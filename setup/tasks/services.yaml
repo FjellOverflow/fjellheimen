@@ -64,6 +64,18 @@
       when: docker_reverse_proxy_network.rc != 0
       changed_when: true
 
+    - name: Check isolated Docker network
+      ansible.builtin.command: docker network inspect isolated
+      register: docker_isolated_network
+      changed_when: false
+      failed_when: false
+
+    - name: Ensure isolated Docker network exists
+      ansible.builtin.command: >-
+        docker network create --internal isolated
+      when: docker_isolated_network.rc != 0
+      changed_when: true
+
 - name: Set up Tailscale
   become: true
   block:

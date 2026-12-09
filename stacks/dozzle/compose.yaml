@@ -6,13 +6,14 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks:
-      - reverse-proxy
+      - isolated
     env_file:
       - /fjellheimen/stacks/.env
     environment:
       DOZZLE_AUTH_PROVIDER: forward-proxy
     labels:
       traefik.enable: "true"
+      traefik.docker.network: isolated
       traefik.http.routers.dozzle.rule: Host(`logs.fjellhei.men`)
       traefik.http.routers.dozzle.entrypoints: websecure
       traefik.http.routers.dozzle.middlewares: voidauth@docker
@@ -28,5 +29,5 @@ services:
       retries: 3
     restart: unless-stopped
 networks:
-  reverse-proxy:
+  isolated:
     external: true
