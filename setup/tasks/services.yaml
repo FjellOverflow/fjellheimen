@@ -84,7 +84,10 @@
 
     - name: Ensure dns Docker network exists
       ansible.builtin.command: >-
-        docker network create --internal --subnet 172.30.53.0/24 dns
+        docker network create --internal
+        --subnet 172.30.53.0/24
+        --ip-range 172.30.53.128/25
+        dns
       when: docker_dns_network.rc != 0
       changed_when: true
 
