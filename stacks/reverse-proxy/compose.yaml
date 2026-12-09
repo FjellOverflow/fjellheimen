@@ -18,6 +18,9 @@ services:
       isolated:
         aliases:
           - auth.fjellhei.men
+      dns:
+    dns:
+      - 172.30.53.2
     extra_hosts:
       - host.docker.internal:host-gateway
     env_file:
@@ -70,6 +73,9 @@ services:
       - /fjellheimen/data/reverse-proxy/voidauth/db:/app/db
     networks:
       - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
       - /fjellheimen/stacks/reverse-proxy/.env
@@ -92,4 +98,6 @@ networks:
   reverse-proxy:
     external: true
   isolated:
+    external: true
+  dns:
     external: true

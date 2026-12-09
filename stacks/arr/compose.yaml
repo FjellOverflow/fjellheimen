@@ -9,6 +9,9 @@ services:
       - /xdrive/Media/Downloads:/downloads
     networks:
       - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
     labels:
@@ -34,6 +37,9 @@ services:
       - /xdrive/Media/Downloads:/downloads
     networks:
       - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
     labels:
@@ -56,6 +62,9 @@ services:
       - /fjellheimen/data/arr/prowlarr:/config
     networks:
       - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
     labels:
@@ -78,6 +87,9 @@ services:
       - /fjellheimen/data/arr/seerr:/app/config
     networks:
       - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
     labels:
@@ -103,6 +115,9 @@ services:
       - /xdrive/Media/Movies:/movies
     networks:
       - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
     labels:
@@ -120,4 +135,6 @@ services:
     restart: unless-stopped
 networks:
   reverse-proxy:
+    external: true
+  dns:
     external: true

@@ -10,6 +10,9 @@ services:
       - /fjellheimen/data/apprise/attach:/attach
     networks:
       - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
     environment:
@@ -31,4 +34,6 @@ services:
     restart: unless-stopped
 networks:
   reverse-proxy:
+    external: true
+  dns:
     external: true

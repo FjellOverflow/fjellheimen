@@ -10,6 +10,9 @@ services:
     networks:
       - reverse-proxy
       - immich
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
       - /fjellheimen/stacks/immich/.env
@@ -31,6 +34,10 @@ services:
       - /fjellheimen/data/immich/model-cache:/cache
     networks:
       - immich
+      - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
       - /fjellheimen/stacks/immich/.env
@@ -72,6 +79,9 @@ services:
     networks:
       - immich
       - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
       - /fjellheimen/stacks/immich/.env
@@ -100,5 +110,8 @@ services:
 networks:
   immich:
     name: immich
+    internal: true
   reverse-proxy:
+    external: true
+  dns:
     external: true

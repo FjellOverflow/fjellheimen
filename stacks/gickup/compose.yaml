@@ -7,6 +7,9 @@ services:
       - /fjellheimen/stacks/gickup/conf.yaml:/gickup/conf.yaml:ro
     networks:
       - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
       - /fjellheimen/stacks/gickup/.env
@@ -16,4 +19,5 @@ services:
 networks:
   reverse-proxy:
     external: true
-
+  dns:
+    external: true

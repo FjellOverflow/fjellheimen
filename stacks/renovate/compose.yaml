@@ -8,6 +8,11 @@ services:
       - /fjellheimen/data/renovate/cache:/tmp/renovate
       - /fjellheimen/data/renovate/report:/report
       - /fjellheimen/stacks/renovate/config.json:/config.json:ro
+    networks:
+      - default
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
       - /fjellheimen/stacks/renovate/.env
@@ -15,3 +20,6 @@ services:
       LOG_LEVEL: info
       RENOVATE_CONFIG_FILE: /config.json
     restart: no
+networks:
+  dns:
+    external: true

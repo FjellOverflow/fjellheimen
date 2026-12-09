@@ -8,6 +8,9 @@ services:
       - /fjellheimen/data/freshrss/extensions:/var/www/FreshRSS/extensions
     networks:
       - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
       - /fjellheimen/stacks/freshrss/.env
@@ -25,4 +28,6 @@ services:
     restart: unless-stopped
 networks:
   reverse-proxy:
+    external: true
+  dns:
     external: true

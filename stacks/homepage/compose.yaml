@@ -12,6 +12,9 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     networks:
       - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/homepage/.env
     labels:
@@ -23,4 +26,6 @@ services:
     restart: unless-stopped
 networks:
   reverse-proxy:
+    external: true
+  dns:
     external: true

@@ -10,6 +10,9 @@ services:
       - /fjellheimen/data/beszel/socket:/beszel_socket
     networks:
       - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
       - /fjellheimen/stacks/beszel/.env
@@ -65,4 +68,6 @@ services:
     restart: unless-stopped
 networks:
   reverse-proxy:
+    external: true
+  dns:
     external: true

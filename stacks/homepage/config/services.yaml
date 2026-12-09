@@ -141,6 +141,11 @@
             href: https://logs.fjellhei.men
             description: Container logs
             container: dozzle
+        - AdGuard Home:
+            icon: sh-adguard-home
+            href: https://dns.fjellhei.men
+            description: DNS query log
+            container: adguard
         - Apprise:
             icon: sh-apprise-light
             href: https://notifications.fjellhei.men

@@ -7,6 +7,9 @@ services:
       - /fjellheimen/data/uptime-kuma:/app/data
     networks:
       - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
     env_file:
       - /fjellheimen/stacks/.env
     labels:
@@ -24,4 +27,6 @@ services:
     restart: unless-stopped
 networks:
   reverse-proxy:
+    external: true
+  dns:
     external: true
