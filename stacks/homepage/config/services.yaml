@@ -142,7 +142,7 @@
             description: Container logs
             container: dozzle
         - AdGuard Home:
-            icon: sh-adguard-home
+            icon: sh-adguard-home-light
             href: https://dns.fjellhei.men
             description: DNS query log
             container: adguard
