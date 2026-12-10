@@ -1,0 +1,69 @@
+mqtt:
+  enabled: true
+  host: mosquitto
+  user: '{FRIGATE_MQTT_USER}'
+  password: '{FRIGATE_MQTT_PASSWORD}'
+
+tls:
+  enabled: false
+
+auth:
+  enabled: false
+
+proxy:
+  default_role: admin
+
+telemetry:
+  version_check: false
+
+ffmpeg:
+  hwaccel_args: preset-vaapi
+
+detectors:
+  ov:
+    type: openvino
+    device: GPU
+
+model:
+  width: 300
+  height: 300
+  input_tensor: nhwc
+  input_pixel_format: bgr
+  path: /openvino-model/ssdlite_mobilenet_v2.xml
+  labelmap_path: /openvino-model/coco_91cl_bkgr.txt
+
+go2rtc:
+  streams:
+    tapo:
+      - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@{FRIGATE_CAMERA_HOST}:554/stream1
+    tapo_sub:
+      - rtsp://{FRIGATE_RTSP_USER}:{FRIGATE_RTSP_PASSWORD}@{FRIGATE_CAMERA_HOST}:554/stream2
+
+cameras:
+  tapo:
+    ffmpeg:
+      inputs:
+        - path: rtsp://127.0.0.1:8554/tapo
+          input_args: preset-rtsp-restream
+          roles:
+            - record
+        - path: rtsp://127.0.0.1:8554/tapo_sub
+          input_args: preset-rtsp-restream
+          roles:
+            - detect
+    detect:
+      enabled: true
+    live:
+      streams:
+        Main: tapo
+        Sub: tapo_sub
+
+record:
+  enabled: true
+  alerts:
+    retain:
+      days: 7
+  detections:
+    retain:
+      days: 7
+version: 0.18-0

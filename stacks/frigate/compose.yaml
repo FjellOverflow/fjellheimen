@@ -1,0 +1,56 @@
+name: frigate
+services:
+  frigate:
+    image: ghcr.io/blakeblackshear/frigate:0.18.4
+    container_name: frigate
+    ports:
+      - 127.0.0.1:5000:5000
+      - 127.0.0.1:8554:8554
+    volumes:
+      - /fjellheimen/data/frigate/config:/config
+      - /fjellheimen/stacks/frigate/config.yaml:/config/config.yaml
+      - /fjellheimen/data/frigate/media:/media/frigate
+      - /etc/localtime:/etc/localtime:ro
+      - type: tmpfs
+        target: /tmp/cache
+        tmpfs:
+          size: 1000000000
+    networks:
+      - reverse-proxy
+      - dns
+    dns:
+      - 172.30.53.2
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    env_file:
+      - /fjellheimen/stacks/.env
+      - /fjellheimen/stacks/frigate/.env
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.cameras.rule: Host(`cameras.fjellhei.men`)
+      traefik.http.routers.cameras.entrypoints: websecure
+      traefik.http.routers.cameras.middlewares: voidauth@docker
+      traefik.http.services.cameras.loadbalancer.server.port: "8971"
+    depends_on:
+      - mosquitto
+    shm_size: 256mb
+    stop_grace_period: 30s
+    restart: unless-stopped
+  mosquitto:
+    image: eclipse-mosquitto:2.1.4-alpine
+    container_name: mosquitto
+    ports:
+      - 127.0.0.1:1883:1883
+    volumes:
+      - /fjellheimen/stacks/frigate/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - /fjellheimen/data/frigate/mosquitto:/mosquitto/data
+    networks:
+      - reverse-proxy
+    env_file:
+      - /fjellheimen/stacks/.env
+    restart: unless-stopped
+networks:
+  reverse-proxy:
+    external: true
+  dns:
+    external: true

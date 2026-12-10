@@ -21,6 +21,17 @@
             href: https://kiosk.fjellhei.men
             description: Photo gallery
             container: immich-kiosk
+    - Home:
+        - Home Assistant:
+            icon: sh-home-assistant-light
+            href: https://home.fjellhei.men
+            description: Smart home
+            container: home-assistant
+        - Frigate:
+            icon: sh-frigate-light
+            href: https://cameras.fjellhei.men
+            description: Security camera
+            container: frigate
 - Media Management:
     - Radarr:
         icon: sh-radarr-light
@@ -83,11 +94,6 @@
         href: https://passwords.fjellhei.men
         description: Passwords
         container: vaultwarden
-    - Home Assistant:
-        icon: sh-home-assistant-light
-        href: https://home.fjellhei.men
-        description: Smart home
-        container: home-assistant
 - Utilities:
     - Files & Code:
         - Filebrowser Quantum:

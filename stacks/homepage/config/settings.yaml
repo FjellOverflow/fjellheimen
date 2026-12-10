@@ -14,15 +14,19 @@ layout:
   Library:
     header: false
     style: row
-    columns: 2
+    columns: 3
     Media:
       icon: mdi-multimedia
       style: row
-      columns: 3
+      columns: 2
     Photos:
       icon: mdi-image-multiple
       style: row
-      columns: 3
+      columns: 2
+    Home:
+      icon: mdi-home-automation
+      style: row
+      columns: 2
   Media Management:
     icon: mdi-download-box
     style: row
