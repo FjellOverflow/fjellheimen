@@ -9,7 +9,7 @@
             icon: sh-jellyfin-light
             href: https://tv.fjellhei.men
             description: Movies, TV Shows & Music
-            container: jellyfin-server
+            container: jellyfin
         - Audiobookshelf:
             icon: sh-audiobookshelf-light
             href: https://audiobooks.fjellhei.men
