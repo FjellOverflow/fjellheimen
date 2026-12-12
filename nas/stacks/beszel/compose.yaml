@@ -1,7 +1,7 @@
 name: beszel-agent
 services:
   beszel-agent:
-    image: ghcr.io/henrygd/beszel/beszel-agent:0.21.2
+    image: ghcr.io/henrygd/beszel/beszel-agent:0.21.2@sha256:343254226ae57a5cc6f8c23c755b1464730aba2abc7043116a2e222711ec6e1a
     container_name: beszel-agent
     volumes:
       - /volume1/docker/fjellheimen/nas/data/beszel:/var/lib/beszel-agent
