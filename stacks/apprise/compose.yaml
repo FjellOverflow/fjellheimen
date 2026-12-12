@@ -1,7 +1,7 @@
 name: apprise
 services:
   apprise:
-    image: caronc/apprise:2.2.0
+    image: caronc/apprise:2.2.0@sha256:8a7654c329ce3821848b8052ba915bcf5a3e02dd3ce817c8fa1427fb60bdeae7
     container_name: apprise
     ports:
       - 127.0.0.1:8000:8000

@@ -1,7 +1,7 @@
 name: freshrss
 services:
   freshrss:
-    image: ghcr.io/freshrss/freshrss:1.31.0
+    image: ghcr.io/freshrss/freshrss:1.31.0@sha256:31b0acfcb8e11600aa6ce697ff8d9d7ea620c85d766e5e764f487b433d20d066
     container_name: freshrss
     volumes:
       - /fjellheimen/data/freshrss/data:/var/www/FreshRSS/data

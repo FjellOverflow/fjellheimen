@@ -1,7 +1,7 @@
 name: rest-server
 services:
   rest-server:
-    image: restic/rest-server:0.15.0
+    image: restic/rest-server:0.15.0@sha256:5922067eb6f1ed8a632bc56101677ab4968a3b88a28806423e95ebb5eeecdebb
     container_name: rest-server
     ports:
       - 8000:8000
