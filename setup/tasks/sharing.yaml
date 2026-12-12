@@ -12,16 +12,32 @@
         enabled: true
         state: started
 
-    - name: Set firewalld allowed services
+    - name: Set Tailscale interface in trusted zone
+      ansible.posix.firewalld:
+        zone: trusted
+        interface: tailscale0
+        state: enabled
+        permanent: true
+        immediate: true
+
+    - name: Set firewalld local network services on
       ansible.posix.firewalld:
         service: "{{ item }}"
         state: enabled
         permanent: true
         immediate: true
       loop:
+        - plex
+
+    - name: Set firewalld local network services off
+      ansible.posix.firewalld:
+        service: "{{ item }}"
+        state: disabled
+        permanent: true
+        immediate: true
+      loop:
         - ssh
         - samba
-        - plex
         - cockpit
 
 - name: Set up Samba
