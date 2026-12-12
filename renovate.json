@@ -3,6 +3,11 @@
   "packageRules": [
     {
       "matchDatasources": ["docker"],
+      "matchPackageNames": ["!renovate/renovate"],
+      "pinDigests": true
+    },
+    {
+      "matchDatasources": ["docker"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": null
     },
