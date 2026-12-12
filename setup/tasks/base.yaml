@@ -17,6 +17,29 @@
           - tree
           - wget
 
+- name: Set up automatic security updates
+  become: true
+  block:
+    - name: Install dnf automatic plugin
+      ansible.builtin.dnf:
+        name: dnf5-plugin-automatic
+
+    - name: Write dnf automatic config
+      ansible.builtin.copy:
+        dest: /etc/dnf/automatic.conf
+        mode: "0644"
+        content: |
+          [commands]
+          upgrade_type = security
+          apply_updates = yes
+          reboot = never
+
+    - name: Enable and start dnf automatic timer
+      ansible.builtin.service:
+        name: dnf5-automatic.timer
+        enabled: true
+        state: started
+
 - name: Set up locale
   become: true
   block:
