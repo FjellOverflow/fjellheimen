@@ -5,6 +5,11 @@
             href: https://app.plex.tv
             description: Movies, TV Shows & Music
             container: plex
+        - Jellyfin:
+            icon: sh-jellyfin-light
+            href: https://tv.fjellhei.men
+            description: Movies, TV Shows & Music
+            container: jellyfin-server
         - Audiobookshelf:
             icon: sh-audiobookshelf-light
             href: https://audiobooks.fjellhei.men

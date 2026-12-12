@@ -6,6 +6,7 @@ services:
     ports:
       - ${TAILSCALE_IP}:80:80
       - ${TAILSCALE_IP}:443:443
+      - ${LAN_IP}:443:8443
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - /fjellheimen/data/reverse-proxy/traefik/letsencrypt:/letsencrypt
@@ -30,6 +31,9 @@ services:
       - --entrypoints.web.http.redirections.entrypoint.permanent=true
       - --entrypoints.websecure.address=:443
       - --entrypoints.websecure.http.tls.certresolver=letsencrypt
+      - --entrypoints.websecure.asDefault=true
+      - --entrypoints.lan.address=:8443
+      - --entrypoints.lan.http.tls.certresolver=letsencrypt
       - --providers.docker=true
       - --providers.docker.exposedbydefault=false
       - --providers.docker.network=reverse-proxy
