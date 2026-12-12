@@ -1,7 +1,7 @@
 name: radicale
 services:
   radicale:
-    image: ghcr.io/kozea/radicale:3.9.2
+    image: ghcr.io/kozea/radicale:3.9.3@sha256:93f3677e53cab716562b33fa377457ffc994f684ef7df3764ec391bc51b42797
     container_name: radicale
     volumes:
       - /fjellheimen/data/radicale:/var/lib/radicale
