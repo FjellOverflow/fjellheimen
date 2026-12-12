@@ -4,7 +4,7 @@ services:
     image: caronc/apprise:2.2.0
     container_name: apprise
     ports:
-      - 8000:8000
+      - 127.0.0.1:8000:8000
     volumes:
       - /fjellheimen/data/apprise/config:/config
       - /fjellheimen/data/apprise/attach:/attach

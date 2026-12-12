@@ -4,7 +4,7 @@ services:
     image: ghcr.io/henrygd/beszel/beszel:0.21.2
     container_name: beszel
     ports:
-      - 8090:8090
+      - 127.0.0.1:8090:8090
     volumes:
       - /fjellheimen/data/beszel/data:/beszel_data
       - /fjellheimen/data/beszel/socket:/beszel_socket
