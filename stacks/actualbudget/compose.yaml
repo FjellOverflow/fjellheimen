@@ -1,7 +1,7 @@
 name: actualbudget
 services:
   actualbudget:
-    image: ghcr.io/actualbudget/actual:26.11.0
+    image: ghcr.io/actualbudget/actual:26.12.0@sha256:8d54b6672b0f006b24280899baa16feb84f68b4e79b14040aaaed4227ebe3316
     container_name: actualbudget
     volumes:
       - /fjellheimen/data/actualbudget:/data
