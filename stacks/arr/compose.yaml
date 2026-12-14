@@ -96,7 +96,8 @@ services:
       traefik.enable: "true"
       traefik.http.routers.seerr.rule: Host(`requests.fjellhei.men`)
       traefik.http.routers.seerr.entrypoints: websecure
-      traefik.http.routers.seerr.middlewares: voidauth@docker
+      traefik.http.routers.seerr-lan.rule: Host(`requests.lan.fjellhei.men`)
+      traefik.http.routers.seerr-lan.entrypoints: lan
       traefik.http.services.seerr.loadbalancer.server.port: "5055"
     healthcheck:
       test: wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/status
