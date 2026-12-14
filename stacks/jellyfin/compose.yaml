@@ -37,28 +37,6 @@ services:
       timeout: 10s
       retries: 3
     restart: unless-stopped
-  watchstate:
-    image: ghcr.io/arabcoders/watchstate:v1.11.1
-    container_name: watchstate
-    user: 1000:1000
-    volumes:
-      - /fjellheimen/data/jellyfin/watchstate:/config
-    networks:
-      - reverse-proxy
-      - dns
-    dns:
-      - 172.30.53.2
-    extra_hosts:
-      - host.docker.internal:host-gateway
-    env_file:
-      - /fjellheimen/stacks/.env
-    labels:
-      traefik.enable: "true"
-      traefik.http.routers.watchstate.rule: Host(`watchstate.fjellhei.men`)
-      traefik.http.routers.watchstate.entrypoints: websecure
-      traefik.http.routers.watchstate.middlewares: voidauth@docker
-      traefik.http.services.watchstate.loadbalancer.server.port: "8080"
-    restart: unless-stopped
 networks:
   reverse-proxy:
     external: true
