@@ -1,10 +1,5 @@
 - Library:
     - Media:
-        - Plex:
-            icon: sh-plex-light
-            href: https://app.plex.tv
-            description: Movies, TV Shows & Music
-            container: plex
         - Jellyfin:
             icon: sh-jellyfin-light
             href: https://tv.fjellhei.men

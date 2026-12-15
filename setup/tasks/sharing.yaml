@@ -20,15 +20,6 @@
         permanent: true
         immediate: true
 
-    - name: Set firewalld local network services on
-      ansible.posix.firewalld:
-        service: "{{ item }}"
-        state: enabled
-        permanent: true
-        immediate: true
-      loop:
-        - plex
-
     - name: Set firewalld local network services off
       ansible.posix.firewalld:
         service: "{{ item }}"
@@ -39,6 +30,7 @@
         - ssh
         - samba
         - cockpit
+        - plex
 
 - name: Set up Samba
   become: true
