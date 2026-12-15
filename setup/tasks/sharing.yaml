@@ -28,9 +28,7 @@
         immediate: true
       loop:
         - ssh
-        - samba
         - cockpit
-        - plex
 
 - name: Set up Samba
   become: true

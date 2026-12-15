@@ -38,7 +38,7 @@ Stacks that need no internet access join the `isolated` network instead, an inte
 
 Containers with internet access use [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome) (`stacks/adguard`) as DNS server, which logs their queries.
 
-A few services use host networking and are also reachable directly on their own ports (opened in firewalld), bypassing Traefik and SSO.
+A few services use host networking and are also reachable directly on their own ports over Tailscale, bypassing Traefik and SSO.
 
 Host-level routes can be declared with YAML files in `stacks/reverse-proxy/dynamic/`, reaching the host via `host.docker.internal`.
 
