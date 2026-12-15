@@ -67,7 +67,7 @@ services:
       retries: 3
     restart: unless-stopped
   voidauth:
-    image: ghcr.io/voidauth/voidauth:1.19.3@sha256:776c05043ea18602d88f3865b6f9caa2fa7725c618a49183b1aa7cfa91a53682
+    image: ghcr.io/voidauth/voidauth:1.19.4@sha256:21adaa4a8eed28221ed31118f5539434ed9b8841471dc00e6e4804b9b258b135
     container_name: voidauth
     volumes:
       - /fjellheimen/data/reverse-proxy/voidauth/config:/app/config
