@@ -1,7 +1,7 @@
 name: adguard
 services:
   adguard:
-    image: adguard/adguardhome:v1.0.2
+    image: adguard/adguardhome:v1.0.2@sha256:bf07bd1fcdc47c4b5878897442d77ff8ed103de9cbe65c6b1d868829bf86d152
     container_name: adguard
     volumes:
       - /fjellheimen/data/adguard/work:/opt/adguardhome/work

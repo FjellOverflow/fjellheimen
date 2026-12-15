@@ -1,7 +1,7 @@
 name: frigate
 services:
   frigate:
-    image: ghcr.io/blakeblackshear/frigate:0.18.4
+    image: ghcr.io/blakeblackshear/frigate:0.18.4@sha256:8fb6d291e58e6ace8bf597a88090b54a4227f01f52573f3c7aec421e3de9821b
     container_name: frigate
     ports:
       - 127.0.0.1:5000:5000
@@ -37,7 +37,7 @@ services:
     stop_grace_period: 30s
     restart: unless-stopped
   mosquitto:
-    image: eclipse-mosquitto:2.1.4-alpine
+    image: eclipse-mosquitto:2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
     container_name: mosquitto
     ports:
       - 127.0.0.1:1883:1883

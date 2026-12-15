@@ -1,7 +1,7 @@
 name: acme
 services:
   acme:
-    image: ghcr.io/acmesh-official/acme.sh:3.1.7
+    image: ghcr.io/acmesh-official/acme.sh:3.1.7@sha256:28e41b1c19218550f516798877d701a2a9ca0903c67c2cd156df9a960da425b9
     container_name: acme
     volumes:
       - /volume1/docker/fjellheimen/nas/data/acme:/acme.sh

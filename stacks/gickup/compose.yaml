@@ -1,7 +1,7 @@
 name: gickup
 services:
   gickup:
-    image: ghcr.io/cooperspencer/gickup:0.10.47
+    image: ghcr.io/cooperspencer/gickup:0.10.47@sha256:a0307e9c131b45b0d2039417f291b7ef44580d9d9e303bb5a6083aaf82691044
     container_name: gickup
     volumes:
       - /fjellheimen/stacks/gickup/conf.yaml:/gickup/conf.yaml:ro

@@ -1,7 +1,7 @@
 name: plex
 services:
   plex:
-    image: ghcr.io/linuxserver/plex:1.43.5
+    image: ghcr.io/linuxserver/plex:1.43.5@sha256:e9a7eb6f771e25099d09a6f8fbdbcc6fe0a1366287236685f3256c2e9304d73f
     container_name: plex
     volumes:
       - /fjellheimen/data/plex:/config
